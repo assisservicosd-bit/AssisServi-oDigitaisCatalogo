@@ -253,9 +253,6 @@ function deleteCatalogAudio(fileId) {
   if (!belongsToFolder || !/^CATALOGO_AUDIO:(voice|music)$/.test(String(file.getDescription() || ''))) throw new Error('Audio nao encontrado na pasta de audio.');
   file.setTrashed(true);
   if (!file.isTrashed()) throw new Error('O Drive não confirmou a lixeira.');
-  if (manifest.voice && manifest.voice.id === fileId) manifest.voice = null;
-  manifest.music = manifest.music.filter(item => item.id !== fileId);
-  writeCatalogAudioManifest(ss, manifest);
 }
 
 function catalogAudioData(fileId) {
@@ -362,9 +359,6 @@ function trashCatalogPhoto(ref) {
   if (!belongs || !file.getMimeType().startsWith('image/')) throw new Error('Foto fora da pasta do catálogo.');
   file.setTrashed(true);
   if (!file.isTrashed()) throw new Error('O Drive não confirmou a lixeira.');
-  if (manifest.voice && manifest.voice.id === fileId) manifest.voice = null;
-  manifest.music = manifest.music.filter(item => item.id !== fileId);
-  writeCatalogAudioManifest(ss, manifest);
 }
 function cleanUnusedCatalogPhotos(ss) {
   const queue = photoCleanupQueue(ss);

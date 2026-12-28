@@ -263,6 +263,7 @@
     const capability=await check.json();
     if(capability.imageStorage!=='drive-v1')throw new Error('Publique a nova versão do Apps Script para ativar o Drive');
     if(capability.driveAccounts!=='v1')throw new Error('Publique o script.txt atualizado para ativar as contas Google Drive');
+    if(capability.photoCleanup!=='v2')throw new Error('Publique o script.txt atualizado no Apps Script para que edições e exclusões removam as fotos antigas do Google Drive');
 
     const operation=Date.now()+'_'+Math.random().toString(36).slice(2);
     await fetch(API_URL,{
